@@ -14,18 +14,22 @@
    - Choose your repository
    - Railway will auto-detect Node.js
 
-3. **Set Environment Variables:**
-   - Go to your project → Variables
-   - Add:
-     ```
-     TELEGRAM_BOT_TOKEN=your_bot_token_here
-     TRAINER_USER_ID=your_trainer_id (optional)
-     NODE_ENV=production
-     ```
+3. **Set Environment Variables (CRITICAL):**
+   - Go to your project → **Variables** tab
+   - Click **"New Variable"**
+   - Add these variables one by one:
+     - **Name:** `TELEGRAM_BOT_TOKEN`
+       **Value:** Your bot token from @BotFather (e.g., `123456789:ABCdefGHIjklMNOpqrsTUVwxyz`)
+     - **Name:** `TRAINER_USER_ID` (optional)
+       **Value:** Your Telegram user ID (get it with `/myid` command)
+     - **Name:** `NODE_ENV`
+       **Value:** `production`
+   - **Important:** Without `TELEGRAM_BOT_TOKEN`, the bot will crash on startup!
 
 4. **Deploy:**
    - Railway will automatically build and deploy
-   - Check logs to ensure bot is running
+   - Check **Logs** tab to ensure bot is running
+   - You should see: "Bot is running..." instead of errors
 
 ### Build Settings:
 - Build Command: `npm run build`
@@ -140,6 +144,31 @@ Make sure to set these in your hosting platform:
 The bot uses SQLite (`training_scheduler.db`). On most platforms, this file will persist in the filesystem. For production, consider:
 - Using a persistent volume (Railway, Fly.io support this)
 - Or migrating to PostgreSQL (requires code changes)
+
+---
+
+## Troubleshooting
+
+### Error: "TELEGRAM_BOT_TOKEN not found in environment variables"
+
+**Solution:**
+1. Go to Railway → Your Project → **Variables** tab
+2. Make sure `TELEGRAM_BOT_TOKEN` is set correctly
+3. Check that there are no extra spaces or quotes around the value
+4. After adding/updating variables, Railway will automatically redeploy
+5. Check the **Logs** tab to verify the bot started successfully
+
+### Bot not responding
+
+1. Check Railway logs for errors
+2. Verify `TELEGRAM_BOT_TOKEN` is correct (get a new one from @BotFather if needed)
+3. Make sure the bot is running (check Railway dashboard status)
+
+### Database issues
+
+- SQLite database is created automatically on first run
+- On Railway, the database persists in the filesystem
+- If you need to reset, delete the service and redeploy
 
 ---
 
